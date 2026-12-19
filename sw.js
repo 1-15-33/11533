@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anya-site-v3';
+const CACHE_NAME = 'anya-site-v4';
 const urlsToCache = [
   '/11533/',
   '/11533/index.html',
