@@ -1,0 +1,104 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const cube = document.getElementById('cube');
+    if (cube) {
+        let isHovering = false;
+        function startAutoRotate() { cube.style.animation = 'spin 24s infinite linear'; cube.style.transform = ''; }
+        function stopAutoRotate() { cube.style.animation = 'none'; }
+        cube.addEventListener('mouseenter', () => { isHovering = true; stopAutoRotate(); });
+        cube.addEventListener('mouseleave', () => { isHovering = false; startAutoRotate(); });
+        document.addEventListener('mousemove', function(e) {
+            if (!isHovering) return;
+            const rect = cube.getBoundingClientRect();
+            const cubeX = rect.left + rect.width / 2;
+            const cubeY = rect.top + rect.height / 2;
+            cube.style.transform = `rotateX(${-(e.clientY - cubeY) / rect.height * 40}deg) rotateY(${(e.clientX - cubeX) / rect.width * 40}deg)`;
+        });
+        startAutoRotate();
+    }
+
+    const gear = document.getElementById('supportGear');
+    const popup = document.getElementById('supportPopup');
+    if (gear && popup) {
+        gear.addEventListener('click', function(e) { e.stopPropagation(); popup.classList.toggle('active'); });
+        document.addEventListener('click', function(e) { if (!gear.contains(e.target)) popup.classList.remove('active'); });
+    }
+
+    const pageOrder = [
+        'index.html', 'about.html', 'quotes.html', 'memes.html',
+        'creativity.html', 'achievements.html', 'music.html',
+        'gallery.html', 'surprise.html'
+    ];
+
+    const path = window.location.pathname;
+    let currentPage = path.substring(path.lastIndexOf('/') + 1);
+    if (currentPage === '' || currentPage === '/') currentPage = 'index.html';
+
+    let currentIndex = pageOrder.indexOf(currentPage);
+
+    if (currentIndex !== -1) {
+        document.querySelectorAll('nav a').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && (href.includes(currentPage) || (currentPage === 'index.html' && href === 'index.html'))) {
+                link.style.color = '#d4c5a0';
+                link.style.borderBottomColor = '#d4c5a0';
+            }
+        });
+
+        let isAnimating = false;
+        function goToPage(direction) {
+            if (isAnimating) return;
+            const nextIndex = currentIndex + direction;
+            if (nextIndex < 0 || nextIndex >= pageOrder.length) return;
+            isAnimating = true;
+            const target = pageOrder[nextIndex];
+
+            let link = target;
+            if (currentPage === 'index.html' && target !== 'index.html') link = 'pages/' + target;
+            else if (currentPage !== 'index.html' && target === 'index.html') link = '../index.html';
+            else if (currentPage !== 'index.html' && target !== 'index.html') link = target;
+
+            document.body.style.transition = 'opacity 0.3s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => { window.location.href = link; }, 300);
+        }
+
+        let touchStartY = 0;
+        let touchStartTime = 0;
+
+        document.body.style.touchAction = 'pan-y';
+
+        document.addEventListener('touchstart', e => {
+            touchStartY = e.changedTouches[0].screenY;
+            touchStartTime = Date.now();
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            const touchEndY = e.changedTouches[0].screenY;
+            const swipeDist = touchStartY - touchEndY;
+            const swipeTime = Date.now() - touchStartTime;
+
+            if (swipeTime > 500) return;
+            if (Math.abs(swipeDist) < 50) return;
+
+            const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+            const isAtTop = window.scrollY <= 20;
+
+            if (swipeDist > 0 && isAtBottom) {
+                goToPage(1);
+            } else if (swipeDist < 0 && isAtTop) {
+                goToPage(-1);
+            }
+        }, { passive: true });
+
+        let lastScrollTime = 0;
+        document.addEventListener('wheel', function(e) {
+            const now = Date.now();
+            if (now - lastScrollTime < 1000) return;
+            const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+            const isAtTop = window.scrollY <= 20;
+
+            if (e.deltaY > 0 && isAtBottom) { lastScrollTime = now; goToPage(1); }
+            else if (e.deltaY < 0 && isAtTop) { lastScrollTime = now; goToPage(-1); }
+        }, { passive: false });
+    }
+});
