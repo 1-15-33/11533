@@ -62,6 +62,27 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => { window.location.href = link; }, 300);
         }
 
+        const side = document.createElement('div');
+        side.className = 'side-nav';
+        side.innerHTML = `
+            <button id="sideUp" title="Назад">↑</button>
+            <div class="side-line"></div>
+            <button id="sideDown" title="Вперёд">↓</button>
+        `;
+        document.body.appendChild(side);
+
+        const upBtn = document.getElementById('sideUp');
+        const downBtn = document.getElementById('sideDown');
+
+        function updateSide() {
+            if (upBtn) upBtn.disabled = currentIndex <= 0;
+            if (downBtn) downBtn.disabled = currentIndex >= pageOrder.length - 1;
+        }
+        updateSide();
+
+        if (upBtn) upBtn.addEventListener('click', () => goToPage(-1));
+        if (downBtn) downBtn.addEventListener('click', () => goToPage(1));
+
         let touchStartY = 0;
         let touchStartTime = 0;
 
