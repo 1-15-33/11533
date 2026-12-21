@@ -44,9 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        const noScrollPages = ['surprise.html', 'gallery.html'];
-        if (noScrollPages.includes(currentPage)) return;
-
         let isAnimating = false;
         function goToPage(direction) {
             if (isAnimating) return;
@@ -76,6 +73,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: true });
 
         document.addEventListener('touchend', e => {
+            if (document.querySelector('.lightbox-overlay.active')) return;
             const touchEndY = e.changedTouches[0].screenY;
             const swipeDist = touchStartY - touchEndY;
             const swipeTime = Date.now() - touchStartTime;
@@ -85,23 +83,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
             const isAtTop = window.scrollY <= 20;
+            const noScroll = document.body.scrollHeight <= window.innerHeight + 10;
 
-            if (swipeDist > 0 && isAtBottom) {
+            if (swipeDist > 0 && (isAtBottom || noScroll)) {
                 goToPage(1);
-            } else if (swipeDist < 0 && isAtTop) {
+            } else if (swipeDist < 0 && (isAtTop || noScroll)) {
                 goToPage(-1);
             }
         }, { passive: true });
 
         let lastScrollTime = 0;
         document.addEventListener('wheel', function(e) {
+            if (document.querySelector('.lightbox-overlay.active')) return;
             const now = Date.now();
             if (now - lastScrollTime < 1000) return;
             const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
             const isAtTop = window.scrollY <= 20;
+            const noScroll = document.body.scrollHeight <= window.innerHeight + 10;
 
-            if (e.deltaY > 0 && isAtBottom) { lastScrollTime = now; goToPage(1); }
-            else if (e.deltaY < 0 && isAtTop) { lastScrollTime = now; goToPage(-1); }
+            if (e.deltaY > 0 && (isAtBottom || noScroll)) { lastScrollTime = now; goToPage(1); }
+            else if (e.deltaY < 0 && (isAtTop || noScroll)) { lastScrollTime = now; goToPage(-1); }
         }, { passive: false });
     }
 
