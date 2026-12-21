@@ -67,12 +67,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.body.style.touchAction = 'pan-y';
 
-        document.addEventListener('touchstart', e => {
+        window.addEventListener('touchstart', e => {
             touchStartY = e.changedTouches[0].screenY;
             touchStartTime = Date.now();
         }, { passive: true });
 
-        document.addEventListener('touchend', e => {
+        window.addEventListener('touchend', e => {
             if (document.querySelector('.lightbox-overlay.active')) return;
             const touchEndY = e.changedTouches[0].screenY;
             const swipeDist = touchStartY - touchEndY;
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: true });
 
         let lastScrollTime = 0;
-        document.addEventListener('wheel', function(e) {
+        window.addEventListener('wheel', function(e) {
             if (document.querySelector('.lightbox-overlay.active')) return;
             const now = Date.now();
             if (now - lastScrollTime < 1000) return;
