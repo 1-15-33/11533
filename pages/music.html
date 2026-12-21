@@ -31,6 +31,8 @@
         .back-link { display: inline-block; margin-top: 24px; color: #d4c5a0; cursor: pointer; transition: 0.3s; font-weight: 500; }
         .back-link:hover { color: #f0ebe0; transform: translateX(-4px); }
         .quote-tip { color: #6a7a90; font-size: 14px; margin-top: 30px; text-align: center; border-top: 1px solid #1e232b; padding-top: 30px; }
+        .play-btn { display: inline-block; margin-left: 8px; padding: 6px 14px; border-radius: 20px; border: 1px solid #d4c5a0; background: transparent; color: #d4c5a0; font-size: 14px; cursor: pointer; }
+        .play-btn:active { transform: scale(0.95); }
         @media (max-width: 600px) {
             .song-item { flex-direction: column; align-items: stretch; }
             .song-item audio { max-width: 100%; }
@@ -101,7 +103,7 @@
                 { title: "Невидимый доступ", file: "../music/Песни для Ани/файл1.mp3" },
                 { title: "Аня(Успех БЕЗ границ)", file: "../music/Песни для Ани/файл2.mp3" },
                 { title: "Тринадцатилетний полет", file: "../music/Песни для Ани/файл3.mp3" },
-                { title: "Аня, вперед", file: "../music/Песни для Ани/файл4.mp3" }
+                { title: "Аня, вперёд", file: "../music/Песни для Ани/файл4.mp3" }
             ]
         };
 
@@ -170,7 +172,7 @@
                 html += `
                     <div class="song-item">
                         <span class="song-title">${song.title}</span>
-                        ${song.file ? `<audio controls><source src="${song.file}" type="audio/mpeg">Ваш браузер не поддерживает аудио.</audio>` : '<span class="no-audio">🎧 Трек скоро появится</span>'}
+                        ${song.file ? `<button class="play-btn" data-src="${song.file}">▶</button><audio controls style="display:none;"><source src="${song.file}" type="audio/mpeg"></audio>` : '<span class="no-audio">🎧 Трек скоро появится</span>'}
                     </div>
                 `;
             });
@@ -181,6 +183,19 @@
         }
 
         renderFolders();
+    </script>
+    <script>
+        document.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('play-btn')) return;
+            const btn = e.target;
+            const src = btn.dataset.src;
+            if (!src) return;
+            document.querySelectorAll('audio').forEach(a => a.pause());
+            let audio = new Audio(src);
+            audio.play();
+            btn.textContent = '⏸';
+            audio.addEventListener('ended', () => { btn.textContent = '▶'; });
+        });
     </script>
 </body>
 </html>
