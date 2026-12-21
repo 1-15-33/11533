@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: false });
     }
 
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 768 && currentPage !== 'surprise.html') {
         const nav = document.querySelector('header nav');
         if (nav) {
             const btn = document.createElement('button');
