@@ -417,3 +417,178 @@ body {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.1); opacity: 0.8; }
 }
+@media (max-width: 768px) {
+  header {
+    padding: 14px 0 8px;
+  }
+  .header-inner {
+    align-items: flex-start;
+  }
+  nav {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 0 4px;
+  }
+  nav.open {
+    display: flex;
+  }
+  .nav-toggle {
+    display: inline-block;
+    background: none;
+    border: 1px solid #2e3643;
+    color: #d4c5a0;
+    border-radius: 10px;
+    font-size: 22px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .hero {
+    padding: 24px 0 16px;
+    min-height: auto;
+  }
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .hero-text h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .hero-text p {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .hero-3d {
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+  }
+  .cube-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  .cube-face {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    font-size: 28px;
+  }
+  .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(60px); }
+  .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(60px); }
+  .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(60px); }
+  .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(60px); }
+  .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(60px); }
+  .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(60px); }
+  footer {
+    padding: 24px 0 16px;
+  }
+  .section {
+    padding: 30px 0;
+  }
+  .section-title {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+  .song-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .song-item audio {
+    max-width: 100%;
+    width: 100%;
+  }
+  .song-item .song-title {
+    white-space: normal;
+    text-align: center;
+  }
+  .about-text p {
+    font-size: 16px;
+  }
+  .btn {
+    font-size: 15px;
+    padding: 12px 24px;
+  }
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 28px;
+  }
+  .cube-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+  .cube-face {
+    width: 100px;
+    height: 100px;
+    margin: -50px 0 0 -50px;
+    font-size: 22px;
+  }
+  .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(50px); }
+  .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(50px); }
+  .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(50px); }
+  .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(50px); }
+  .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(50px); }
+  .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(50px); }
+}
+
+.nav-toggle {
+  display: none;
+}
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+}
+@media (max-width: 768px) {
+  .song-item audio {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 54px;
+    border-radius: 12px;
+  }
+  .song-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .song-item .song-title {
+    white-space: normal;
+    text-align: left;
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 24px 0 16px;
+    min-height: auto;
+  }
+  .hero-3d {
+    min-height: 0;
+  }
+  .cube-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  .cube-face {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    font-size: 28px;
+  }
+  .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(60px); }
+  .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(60px); }
+  .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(60px); }
+  .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(60px); }
+  .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(60px); }
+  .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(60px); }
+  footer {
+    padding: 20px 0 14px;
+  }
+}
