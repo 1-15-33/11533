@@ -626,3 +626,15 @@ body {
     padding: 20px 0 14px;
   }
 }
+.play-btn {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #d4c5a0;
+  background: transparent;
+  color: #d4c5a0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.play-btn:active { transform: scale(0.95); }
