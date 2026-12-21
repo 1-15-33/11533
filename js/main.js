@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
+        const noScrollPages = ['surprise.html', 'gallery.html'];
+        if (noScrollPages.includes(currentPage)) return;
+
         let isAnimating = false;
         function goToPage(direction) {
             if (isAnimating) return;
